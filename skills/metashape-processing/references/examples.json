@@ -1,0 +1,14 @@
+[
+  {"tool": "get_chunk_compatibility", "arguments": {"chunk_keys": [101, 202]}},
+  {"tool": "prepare_chunk_alignment", "arguments": {"reference_chunk_key": 101, "chunk_keys": [202], "method": "markers", "fit_scale": false}},
+  {"tool": "prepare_chunk_merge", "arguments": {"chunk_keys": [101, 202], "copy_depth_maps": true, "copy_models": true, "merge_assets": false}},
+  {"tool": "prepare_mask_import", "arguments": {"chunk_key": 101, "path_template": "/EXAMPLE_ONLY/masks/{filename}.png", "operation": "replacement"}},
+  {"tool": "import_masks", "arguments": {"preview_id": "EXAMPLE_ONLY"}},
+  {"tool": "prepare_reference_crs_transform", "arguments": {"chunk_key": 101, "source_epsg": 4326, "target_epsg": 32637, "set_chunk_crs": true, "update_transform": false}},
+  {"tool": "prepare_model_finishing", "arguments": {"chunk_key": 101, "steps": [{"operation": "decimate", "face_count": 100000}]}},
+  {"tool": "prepare_tie_point_filtering", "arguments": {"chunk_key": 101, "passes": [{"criterion": "reprojection_error", "threshold": 1.2, "optimize": true}], "max_selected_fraction": 0.1}},
+  {"tool": "describe_autopilot_tasks", "arguments": {"task": "BuildTexture"}},
+  {"tool": "export_model", "arguments": {"chunk_key": 101, "directory": "/EXAMPLE_ONLY/exports", "format": "obj", "clip_to_boundary": false}},
+  {"tool": "prepare_model_import", "arguments": {"chunk_key": 101, "path": "/EXAMPLE_ONLY/exports/model.obj", "transfer_texture": true}},
+  {"tool": "wait_job", "arguments": {"job_id": "EXAMPLE_ONLY", "timeout_seconds": 30}}
+]
