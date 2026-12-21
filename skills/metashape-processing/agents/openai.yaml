@@ -1,0 +1,4 @@
+interface:
+  display_name: "Обработка в Metashape"
+  short_description: "Протоколы фотограмметрии с проверкой результатов"
+  default_prompt: "Используй $metashape-processing, проверь мой проект и выбери протокол обработки под нужный результат."

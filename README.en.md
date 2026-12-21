@@ -51,3 +51,19 @@ Released under the [MIT License](LICENSE).
 This is an independent community project. It is not affiliated with or
 endorsed by Agisoft LLC. Agisoft and Metashape are trademarks of their
 respective owners.
+
+## Agent workflow library
+
+[metashape-processing](skills/metashape-processing/SKILL.md) is a portable,
+Russian-language Agent Skill with 20 selectively loaded processing protocols.
+It documents decisions, validation, rollback and the actual MCP interface limits.
+Install the entire skill directory in a client that supports Agent Skills, or
+provide its entry file and relative references through your client's context
+mechanism. Connecting the MCP server alone does not load this library; the six
+existing MCP prompts remain unchanged.
+
+The recipes are statically checked against MCP 0.46.0 and target Metashape Pro
+2.2.0. They have **not** yet passed live Metashape acceptance. See the bundled
+source register, coverage limits and acceptance scenarios. Run
+`python scripts/validate_skills.py` to check tool names, example argument names
+and portable documentation links without starting Metashape.

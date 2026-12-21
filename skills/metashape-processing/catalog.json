@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "mcp_version": "0.46.0",
+  "metashape_version": "2.2.0",
+  "reviewed_commit": "2edb662220060029ca6e16278473122ede18f685",
+  "review_date": "2026-12-21",
+  "protocols": [
+    {
+      "id": "inspect",
+      "title": "Проверка проекта и план обработки",
+      "file": "references/inspect.md",
+      "tools": [
+        "get_service_status",
+        "preflight",
+        "get_project_summary",
+        "list_chunks",
+        "list_cameras",
+        "list_chunk_assets",
+        "list_sensors",
+        "get_region",
+        "list_jobs"
+      ],
+      "sources": [
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "photos",
+      "title": "Импорт фотографий и оценка резкости",
+      "file": "references/photos.md",
+      "tools": [
+        "add_photos",
+        "list_cameras",
+        "list_sensors",
+        "prepare_image_quality",
+        "start_image_quality",
+        "wait_job",
+        "get_job_status",
+        "set_cameras_enabled"
+      ],
+      "sources": [
+        "MANUAL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "masks",
+      "title": "Маски фона и их проверка",
+      "file": "references/masks.md",
+      "tools": [
+        "get_mask_summary",
+        "prepare_mask_import",
+        "import_masks",
+        "prepare_mask_generation",
+        "generate_masks",
+        "get_job_status",
+        "wait_job"
+      ],
+      "sources": [
+        "MASKS",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "align",
+      "title": "Выравнивание фотографий",
+      "file": "references/align.md",
+      "tools": [
+        "prepare_camera_alignment",
+        "start_camera_alignment",
+        "get_alignment_statistics",
+        "get_alignment_diagnostics",
+        "get_reference_error_statistics",
+        "list_sensors",
+        "get_mask_summary"
+      ],
+      "sources": [
+        "MODEL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "diagnose",
+      "title": "Диагностика выравнивания и качества",
+      "file": "references/diagnose.md",
+      "tools": [
+        "get_alignment_diagnostics",
+        "get_alignment_statistics",
+        "get_reference_error_statistics",
+        "list_cameras",
+        "list_sensors",
+        "get_mask_summary",
+        "get_service_log",
+        "get_job_status",
+        "render_views"
+      ],
+      "sources": [
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "calibrate",
+      "title": "Калибровка и оптимизация камер",
+      "file": "references/calibrate.md",
+      "tools": [
+        "list_sensors",
+        "export_sensor_calibration",
+        "prepare_sensor_calibration",
+        "start_sensor_calibration",
+        "prepare_camera_optimization",
+        "start_camera_optimization",
+        "get_alignment_statistics",
+        "get_reference_error_statistics"
+      ],
+      "sources": [
+        "GCP",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "tie-points",
+      "title": "Постепенная фильтрация связующих точек",
+      "file": "references/tie-points.md",
+      "tools": [
+        "get_alignment_statistics",
+        "prepare_tie_point_filtering",
+        "start_tie_point_filtering",
+        "get_reference_error_statistics"
+      ],
+      "sources": [
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "markers-scale",
+      "title": "Маркеры, масштабные линейки и контроль",
+      "file": "references/markers-scale.md",
+      "tools": [
+        "list_markers",
+        "list_scalebars",
+        "prepare_marker_detection",
+        "start_marker_detection",
+        "prepare_marker_refinement",
+        "start_marker_refinement",
+        "add_marker_projections",
+        "create_scalebar",
+        "set_marker_reference",
+        "set_check_points",
+        "get_reference_error_statistics"
+      ],
+      "sources": [
+        "TARGETS",
+        "GCP",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "reference-crs",
+      "title": "Импорт опоры и системы координат",
+      "file": "references/reference-crs.md",
+      "tools": [
+        "get_reference_summary",
+        "list_camera_references",
+        "preview_reference_import",
+        "import_reference",
+        "prepare_camera_reference_exif",
+        "start_camera_reference_exif",
+        "set_chunk_coordinate_system",
+        "prepare_reference_crs_transform",
+        "start_reference_crs_transform",
+        "list_geoids",
+        "get_reference_error_statistics",
+        "export_reference"
+      ],
+      "sources": [
+        "AERIAL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "chunks",
+      "title": "Совмещение наземной и воздушной съёмки",
+      "file": "references/chunks.md",
+      "tools": [
+        "get_chunk_compatibility",
+        "list_chunk_assets",
+        "list_markers",
+        "compare_chunk_markers",
+        "prepare_chunk_alignment",
+        "start_chunk_alignment",
+        "prepare_chunk_merge",
+        "start_chunk_merge",
+        "get_job_status",
+        "save_project",
+        "restore_point"
+      ],
+      "sources": [
+        "MANUAL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "reconstruct",
+      "title": "Карты глубины и построение модели",
+      "file": "references/reconstruct.md",
+      "tools": [
+        "get_region",
+        "list_chunk_assets",
+        "get_alignment_statistics",
+        "prepare_reconstruction",
+        "start_reconstruction",
+        "describe_autopilot_tasks",
+        "prepare_autopilot",
+        "start_autopilot",
+        "get_model_statistics"
+      ],
+      "sources": [
+        "MANUAL",
+        "MODEL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "point-cloud",
+      "title": "Построение и очистка облака",
+      "file": "references/point-cloud.md",
+      "tools": [
+        "list_chunk_assets",
+        "get_point_cloud_statistics",
+        "prepare_point_cloud",
+        "start_point_cloud",
+        "prepare_point_cloud_cleanup",
+        "start_point_cloud_cleanup"
+      ],
+      "sources": [
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "ground",
+      "title": "Классификация земли",
+      "file": "references/ground.md",
+      "tools": [
+        "get_point_cloud_statistics",
+        "prepare_ground_classification",
+        "start_ground_classification"
+      ],
+      "sources": [
+        "GROUND",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "finish-model",
+      "title": "Доработка геометрии",
+      "file": "references/finish-model.md",
+      "tools": [
+        "get_model_statistics",
+        "get_model_confidence",
+        "prepare_model_finishing",
+        "start_model_finishing",
+        "render_views"
+      ],
+      "sources": [
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "texture",
+      "title": "Текстуры и цвет",
+      "file": "references/texture.md",
+      "tools": [
+        "get_model_statistics",
+        "get_mask_summary",
+        "prepare_texture_export",
+        "start_texture_export",
+        "describe_autopilot_tasks",
+        "prepare_autopilot",
+        "start_autopilot",
+        "render_views"
+      ],
+      "sources": [
+        "MODEL",
+        "MANUAL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "rasters",
+      "title": "ЦМР, ортомозаика и горизонтали",
+      "file": "references/rasters.md",
+      "tools": [
+        "get_reference_summary",
+        "list_chunk_assets",
+        "get_elevation_statistics",
+        "prepare_raster_products",
+        "start_raster_products",
+        "prepare_contours",
+        "start_contours"
+      ],
+      "sources": [
+        "AERIAL",
+        "GROUND",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "measure",
+      "title": "Измерения и сравнение эпох",
+      "file": "references/measure.md",
+      "tools": [
+        "get_model_statistics",
+        "get_shape_measurements",
+        "get_elevation_statistics",
+        "compare_elevations",
+        "get_reference_summary"
+      ],
+      "sources": [
+        "MEASURE",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "export",
+      "title": "Экспорт и проверяемый возврат модели",
+      "file": "references/export.md",
+      "tools": [
+        "list_chunk_assets",
+        "export_model",
+        "export_point_cloud",
+        "export_cameras",
+        "export_tiled_model",
+        "export_shapes",
+        "export_reference",
+        "export_report",
+        "prepare_model_import",
+        "start_model_import",
+        "get_model_statistics",
+        "render_views"
+      ],
+      "sources": [
+        "API",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "autopilot",
+      "title": "Автопилот, тайлы и подбор ресурсов",
+      "file": "references/autopilot.md",
+      "tools": [
+        "describe_autopilot_tasks",
+        "prepare_autopilot",
+        "start_autopilot",
+        "list_chunk_assets",
+        "get_job_status",
+        "get_service_log",
+        "export_tiled_model"
+      ],
+      "sources": [
+        "API",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    },
+    {
+      "id": "heritage",
+      "title": "Комплексная оцифровка предмета и архитектуры",
+      "file": "references/heritage.md",
+      "tools": [
+        "get_project_summary",
+        "list_chunk_assets",
+        "get_reference_error_statistics",
+        "get_model_statistics",
+        "export_model",
+        "export_report"
+      ],
+      "sources": [
+        "MODEL",
+        "AERIAL",
+        "REPO"
+      ],
+      "status": "static-reviewed; live-unverified"
+    }
+  ]
+}
